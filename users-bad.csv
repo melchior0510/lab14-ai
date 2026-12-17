@@ -1,0 +1,9 @@
+name,email,age,country,role
+Бат Болд,bat@example.com,25,Mongolia,tester
+Дорж Сүх,bat@example.com,30,Mongolia,developer
+Сараа,saraa.example.com,22,Mongolia,student
+Номин,nomin@example.com,200,Mongolia,admin
+Тэмүүлэн,temuulen@example.com,0,Mongolia,tester
+Хулан,khulan@example.com,abc,Mongolia,tester
+,empty@example.com,40,Mongolia,manager
+Оргил,orgil@example.com,33,,analyst
