@@ -1,0 +1,97 @@
+
+== Uniqueness ==
+  Мөр 104: U1 яг ижил мөр
+  Мөр 165: U1 яг ижил мөр
+  Мөр 227: U1 яг ижил мөр
+  Мөр 242: U1 яг ижил мөр
+  Мөр 275: U1 яг ижил мөр
+  Мөр 292: U1 яг ижил мөр
+  Мөр 117: U2 staff_id өөр хүнд олгогдсон
+  Мөр 144: U2 staff_id өөр хүнд олгогдсон
+  Мөр 238: U2 staff_id өөр хүнд олгогдсон
+  Мөр 241: U2 staff_id өөр хүнд олгогдсон
+
+== Completeness ==
+  Мөр 29: C1 email утгагүй
+  Мөр 53: C1 room утгагүй
+  Мөр 56: C1 email утгагүй
+  Мөр 66: C1 email утгагүй
+  Мөр 69: C1 email утгагүй
+  Мөр 85: C1 ext_phone утгагүй
+  Мөр 91: C1 room утгагүй
+  Мөр 94: C1 ext_phone утгагүй
+  Мөр 95: C1 room утгагүй
+  Мөр 105: C1 email утгагүй
+  Мөр 141: C1 email утгагүй
+  Мөр 143: C1 email утгагүй
+  Мөр 152: C1 room утгагүй
+  Мөр 160: C1 email утгагүй
+  Мөр 199: C1 room утгагүй
+  Мөр 219: C1 room утгагүй
+  Мөр 233: C1 ext_phone утгагүй
+  Мөр 259: C1 room утгагүй
+
+== Validity ==
+  Мөр 20: V2 email='batbayar.s@example'
+  Мөр 46: V6 hire_date=2030-09-01 as-of-оос хойш
+  Мөр 58: V3 hire_date='2019/03/15'
+  Мөр 72: V2 email='sarangerel.e@example.edu; info@example.edu'
+  Мөр 97: V2 email='solongo.k@example.edu, info@example.edu'
+  Мөр 113: V2 email='nomin.n@example.edu.'
+  Мөр 125: V2 email='zolzayaa.b@example.edu;tenhim@example.edu'
+  Мөр 147: V3 hire_date='15.03.2019'
+  Мөр 151: V2 email='enkhjin.n@example.edu; office@example.edu'
+  Мөр 163: V2 email='ariunaa.s@@example.edu'
+  Мөр 243: V2 email='uyanga.bexample.edu'
+  Мөр 270: V2 email='uyanga.m2@example.edu tenhim@example.edu'
+  Мөр 274: V6 hire_date=2027-02-01 as-of-оос хойш
+  Мөр 295: V3 hire_date='2026-13-01'
+
+== Consistency ==
+  Мөр 14: N2 firstname кирилл бус тэмдэгт 'Tэмүүлэн'
+  Мөр 38: N1 firstname илүү зай 'Нямдорж  '
+  Мөр 55: N1 lastname илүү зай 'Номин  '
+  Мөр 74: N2 firstname кирилл бус тэмдэгт 'Сарангэpэл'
+  Мөр 76: N4 education='MSc'
+  Мөр 99: N2 firstname кирилл бус тэмдэгт 'Эpдэнэ'
+  Мөр 100: N1 firstname илүү зай ' Чинбат'
+  Мөр 102: N1 lastname илүү зай ' Сүх'
+  Мөр 118: N2 firstname кирилл бус тэмдэгт 'Жaргал'
+  Мөр 122: N4 education='Бакалавр.'
+  Мөр 130: N4 education='Master'
+  Мөр 172: N1 firstname илүү зай 'Бат '
+  Мөр 182: N4 education='Доктор (Ph.D)'
+  Мөр 186: N2 lastname кирилл бус тэмдэгт 'Эpдэнэ'
+  Мөр 218: N1 lastname илүү зай 'Номин '
+  Мөр 225: N4 education='магистр'
+  Мөр 229: N4 education='Магистр '
+  Мөр 262: N2 firstname кирилл бус тэмдэгт 'Лхагвa'
+  Мөр 288: N1 lastname илүү зай ' Уянга'
+
+== Accuracy ==
+  Мөр 36: A2 unit_name='Хүний нөөцийн алба' != 'Программ хангамжийн тэнхим'
+  Мөр 121: A2 unit_name='Санхүүгийн алба' != 'Хэл шинжлэлийн тэнхим'
+  Мөр 149: A2 unit_name='Мэдээллийн системийн тэнхим' != 'Физикийн тэнхим'
+  Мөр 194: A2 unit_name='Программ хангамжийн тэнхим' != 'Номын сан'
+  Мөр 231: A2 unit_name='Компьютерийн ухааны тэнхим' != 'Мэдээллийн технологийн төв'
+
+== Timeliness ==
+  Мөр 16: T1 updated_at=2023-03-16
+  Мөр 21: T1 updated_at=2023-11-11
+  Мөр 30: T1 updated_at=2019-11-13
+  Мөр 191: T1 updated_at=2019-08-04
+  Мөр 192: T1 updated_at=2024-04-27
+  Мөр 256: T1 updated_at=2024-04-13
+  Мөр 261: T1 updated_at=2024-03-11
+  Мөр 282: T1 updated_at=2019-11-06
+
+ДҮГНЭЛТ (нийт 296 мөр)
+Хэмжүүр         Зөрчилтэй мөр     Оноо
+Uniqueness                 10    96.6%
+Completeness               18    93.9%
+Validity                   14    95.3%
+Consistency                19    93.6%
+Accuracy                    5    98.3%
+Timeliness                  8    97.3%
+
+k-anonymity (unit_id, job_title, education): ганц таарах (k=1) мөр — 61

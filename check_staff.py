@@ -37,45 +37,118 @@ def check_uniqueness(rows):
         if key in seen:
             found.append((n, "U1 яг ижил мөр"))
         seen.add(key)
-    # TODO U2: нэг staff_id өөр овог/нэртэй хүнд олгогдсон бол доод мөр нь зөрчил
+    owner, copies = {}, {n for n, _ in found}
+    for n, r in rows:
+        person = (r["lastname"].strip(), r["firstname"].strip())
+        first = owner.setdefault(r["staff_id"], person)
+        if first != person and n not in copies:
+            found.append((n, "U2 staff_id өөр хүнд олгогдсон"))
     return found
 
 
 # ------------------------------------------------------------------ Completeness
+def is_missing(value):
+    """Хоосон, зай, '-', '0', 'мэдээлэл байхгүй' (латин v-тэй бичлэг орно)."""
+    v = " ".join((value or "").split()).lower().replace("v", "ү")
+    return v in {"", "-", "0", "мэдээлэл байхгүй"}
+
+
 def check_completeness(rows):
-    # TODO: заавал талбар хоосон; орлуулагч утгууд ('0', '-', 'мэдээлэл байхгүй' ...)
-    return []
+    return [(n, f"C1 {k} утгагүй") for n, r in rows for k, v in r.items() if is_missing(v)]
 
 
 # ------------------------------------------------------------------ Validity
+EMAIL = re.compile(r"[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+FORMATS = (
+    ("staff_id", r"S[0-9]{5}", "V1"),
+    ("ext_phone", r"[0-9]{4}", "V4"),
+    ("room", r"[0-9]{3}[а-яөү]?", "V5"),
+)
+
+
+def parse_date(value):
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
 def check_validity(rows):
-    # TODO: email формат, нэг нүдэнд олон email, огноо, утас/өрөөний формат
-    return []
+    found = []
+    for n, r in rows:
+        for field, pattern, code in FORMATS:
+            if not is_missing(r[field]) and not re.fullmatch(pattern, r[field]):
+                found.append((n, f"{code} {field}={r[field]!r}"))
+        if not is_missing(r["email"]) and not EMAIL.fullmatch(r["email"]):
+            found.append((n, f"V2 email={r['email']!r}"))
+        for field in ("hire_date", "updated_at"):
+            if not is_missing(r[field]) and parse_date(r[field]) is None:
+                found.append((n, f"V3 {field}={r[field]!r}"))
+        hired = parse_date(r["hire_date"])
+        if hired and hired > AS_OF:
+            found.append((n, f"V6 hire_date={r['hire_date']} as-of-оос хойш"))
+    return found
 
 
 # ------------------------------------------------------------------ Consistency
+NAME = re.compile(r"[А-ЯЁӨҮа-яёөү]+(-[А-ЯЁӨҮа-яёөү]+)*")
+JOB_TITLES = {
+    "Профессор", "Дэд профессор", "Ахлах багш", "Багш", "Туслах багш", "Мэргэжилтэн",
+    "Ахлах мэргэжилтэн", "Нягтлан бодогч", "Номын санч", "Инженер", "Менежер",
+}
+EDUCATION = {"Бакалавр", "Магистр", "Доктор"}
+
+
 def check_consistency(rows):
-    # TODO: нэрэнд латин үсэг, илүү зай, хяналттай жагсаалтаас гадуур утга
-    return []
+    found = []
+    for n, r in rows:
+        for field in ("lastname", "firstname"):
+            value = r[field]
+            if is_missing(value):
+                continue
+            words = value.split()
+            if value != " ".join(words):
+                found.append((n, f"N1 {field} илүү зай {value!r}"))
+            if not all(NAME.fullmatch(w) for w in words):
+                found.append((n, f"N2 {field} кирилл бус тэмдэгт {value!r}"))
+            elif len(words) > 1:
+                found.append((n, f"N1 {field} дотроо зайтай {value!r}"))
+        for field, allowed, code in (("job_title", JOB_TITLES, "N3"), ("education", EDUCATION, "N4")):
+            if not is_missing(r[field]) and r[field] not in allowed:
+                found.append((n, f"{code} {field}={r[field]!r}"))
+    return found
 
 
 # ------------------------------------------------------------------ Accuracy
 def check_accuracy(rows, units):
-    # TODO: units.csv лавлахтай тулгах. units = {"U01": "Компьютерийн ухааны тэнхим", ...}
-    return []
+    found = []
+    for n, r in rows:
+        uid, name = r["unit_id"], r["unit_name"]
+        if is_missing(uid):
+            continue
+        if uid not in units:
+            found.append((n, f"A1 unit_id={uid!r} лавлахад алга"))
+        elif not is_missing(name) and name != units[uid]:
+            found.append((n, f"A2 unit_name={name!r} != {units[uid]!r}"))
+    return found
 
 
 # ------------------------------------------------------------------ Timeliness
+STALE_BEFORE = date(2024, 9, 1)
+
+
 def check_timeliness(rows):
-    # TODO: updated_at хуучирсан эсэх
-    return []
+    return [(n, f"T1 updated_at={r['updated_at']}") for n, r in rows
+            if (d := parse_date(r["updated_at"])) and d < STALE_BEFORE]
 
 
 # ------------------------------------------------------------------ De-identification
 def k_anonymity(rows, qi=("unit_id", "job_title", "education")):
     """Хагас таниулагч (qi) хослол нь ГАНЦХАН мөрт таарч буй (k=1) мөрийн дугаарууд."""
-    # TODO (Ажил 5в)
-    return []
+    counts = Counter(tuple(r[k] for k in qi) for _, r in rows)
+    return [n for n, r in rows if counts[tuple(r[k] for k in qi)] == 1]
 
 
 # ======================================================== өөрчлөх шаардлагагүй
