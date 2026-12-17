@@ -15,8 +15,8 @@ test(`id локатор — ${DEMO}`, async ({ page }) => {
 });
 
 // Self-healing: AI (Claude) demo-v2.html-ийн DOM-оос санал болгосон локатор
-test(`healed локатор — ${DEMO}`, async ({ page }) => {
-  await page.goto(pageUrl(DEMO));
+test(`healed локатор — demo-v2.html`, async ({ page }) => {
+  await page.goto(pageUrl('demo-v2.html'));
   const button = page.locator('form.auth-form button[type="submit"]');
   await expect(button).toHaveText('Нэвтрэх');
   await button.click();
