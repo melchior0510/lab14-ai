@@ -5,11 +5,11 @@
 
 ```
 $ python3 --version
-Python 3.12.3
+Python 3.14.4
 $ pytest --version
 pytest 9.2.0
 $ node -v
-v22.23.5
+v22.22.1
 $ npx playwright --version
 Version 1.62.1
 ```
