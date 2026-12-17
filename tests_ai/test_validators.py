@@ -41,8 +41,8 @@ def test_email_similar_domain_allowed():
 
 
 def test_email_dot_at_domain_start():
-    # "a@.com": спецификацийн үгчилсэн уншилтаар '.' байгаа тул True
-    assert is_valid_email("a@.com") is False
+    # Спецификаци тодорхойгүй: үгчилсэн уншилтаар '@'-ийн дараа '.' байгаа тул True гэж сонгов
+    assert is_valid_email("a@.com") is True
 
 
 @pytest.mark.parametrize("pw,expected", [

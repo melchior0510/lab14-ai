@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/claude/w/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/w/lab14-ai-qa
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1
+collecting ... collected 19 items
+
+tests_ai/test_validators.py::test_valid_email[a@b.co] PASSED             [  5%]
+tests_ai/test_validators.py::test_valid_email[bold@example.edu] PASSED   [ 10%]
+tests_ai/test_validators.py::test_valid_email[x.y@mail.example.mn] PASSED [ 15%]
+tests_ai/test_validators.py::test_email_without_at PASSED                [ 21%]
+tests_ai/test_validators.py::test_email_two_at PASSED                    [ 26%]
+tests_ai/test_validators.py::test_email_domain_without_dot PASSED        [ 31%]
+tests_ai/test_validators.py::test_email_dot_only_before_at PASSED        [ 36%]
+tests_ai/test_validators.py::test_email_empty_local PASSED               [ 42%]
+tests_ai/test_validators.py::test_email_test_com_rejected PASSED         [ 47%]
+tests_ai/test_validators.py::test_email_test_com_uppercase_rejected PASSED [ 52%]
+tests_ai/test_validators.py::test_email_similar_domain_allowed PASSED    [ 57%]
+tests_ai/test_validators.py::test_email_dot_at_domain_start PASSED       [ 63%]
+tests_ai/test_validators.py::test_password_strength[-weak] PASSED        [ 68%]
+tests_ai/test_validators.py::test_password_strength[abc1234-weak] PASSED [ 73%]
+tests_ai/test_validators.py::test_password_strength[abcdefgh-medium] PASSED [ 78%]
+tests_ai/test_validators.py::test_password_strength[12345678-medium] PASSED [ 84%]
+tests_ai/test_validators.py::test_password_strength[!!!!!!!!-medium] PASSED [ 89%]
+tests_ai/test_validators.py::test_password_strength[abcd1234-strong] PASSED [ 94%]
+tests_ai/test_validators.py::test_password_strength[\u043d\u0443\u0443\u0446\u04af\u043312-strong] PASSED [100%]
+
+============================== 19 passed in 0.02s ==============================
