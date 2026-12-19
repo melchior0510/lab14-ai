@@ -1,1 +1,1 @@
-[200~python3: command not found
+git: 'push~python3' is not a git command. See 'git --help'.
