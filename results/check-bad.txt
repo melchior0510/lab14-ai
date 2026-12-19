@@ -1,1 +1,9 @@
-git: 'push~python3' is not a git command. See 'git --help'.
+Нийт мөр: 8
+Мөр 4: email формат буруу
+Мөр 5: age буруу
+Мөр 6: age буруу
+Мөр 7: age буруу
+Мөр 8: name хоосон
+Мөр 9: country хоосон
+Мөр 2, 3: bat@example.com давхардсан
+Асуудлын тоо: 7
